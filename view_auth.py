@@ -11,7 +11,8 @@ Konsep tampilan:
 
 Akun demo hasil seed database:
 - admin / admin123  (role admin)
-- budi  / budi123   (role pelanggan)
+- aul / aul123, shohib / shohib123, ilham / ilham123,
+  fadil / fadil123, raka / raka123  (role pelanggan)
 
 PIC: Aul (login & registrasi)
 """
@@ -87,7 +88,9 @@ def tampilkan_login(app):
     info.pack(fill="x", pady=(4, 0))
     tk.Label(info, text="Akun demo:", font=("Arial", 9, "bold"),
              fg=ui.WARNING, bg=ui.BG).pack(anchor="w", padx=10, pady=(6, 0))
-    tk.Label(info, text="Admin: admin / admin123\nPelanggan: budi / budi123",
+    tk.Label(info, text="Admin: admin / admin123\n"
+                        "Pelanggan: Aul / aul123, Shohib / shohib123,\n"
+                        "Ilham / ilham123, Fadil / fadil123, Raka / raka123",
              font=("Arial", 9), fg=ui.MUTED, bg=ui.BG,
              justify="left").pack(anchor="w", padx=10, pady=(2, 6))
 

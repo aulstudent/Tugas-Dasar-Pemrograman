@@ -39,7 +39,7 @@ class DBTestCase(unittest.TestCase):
         return 1
 
     def pelanggan_id(self):
-        return 2  # user 'budi' hasil seed
+        return 2  # user 'aul' hasil seed
 
     def pesan(self, jadwal_id, kursi, user_id=None, promo=None, metode="Tunai",
               uang=500000):

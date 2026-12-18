@@ -10,11 +10,28 @@ from errors import AuthError
 
 
 class TestAuth(DBTestCase):
-    def test_seed_admin_dan_pelanggan_bisa_login(self):
+    def test_seed_admin_dan_lima_pelanggan_bisa_login(self):
         admin = auth.login("admin", "admin123")
         self.assertEqual(admin["role"], "admin")
-        budi = auth.login("budi", "budi123")
-        self.assertEqual(budi["role"], "pelanggan")
+        for username, sandi in [
+            ("Aul", "aul123"),
+            ("Shohib", "shohib123"),
+            ("Ilham", "ilham123"),
+            ("Fadil", "fadil123"),
+            ("Raka", "raka123"),
+        ]:
+            akun = auth.login(username, sandi)
+            self.assertEqual(akun["role"], "pelanggan")
+            self.assertEqual(akun["username"], username.lower())
+            self.assertEqual(akun["nama"], username)
+        koneksi = self.db.get_connection()
+        try:
+            usernames = {baris["username"] for baris in
+                         koneksi.execute("SELECT username FROM users")}
+        finally:
+            koneksi.close()
+        self.assertEqual(usernames, {
+            "admin", "aul", "shohib", "ilham", "fadil", "raka"})
 
     def test_register_lalu_login_berhasil(self):
         user = auth.register("Siti Aminah", "siti", "rahasia123")
@@ -25,11 +42,11 @@ class TestAuth(DBTestCase):
 
     def test_username_duplikat_ditolak(self):
         with self.assertRaises(AuthError):
-            auth.register("Budi Lain", "BUDI", "password123")
+            auth.register("Aul Lain", "AUL", "password123")
 
     def test_password_salah_ditolak(self):
         with self.assertRaises(AuthError):
-            auth.login("budi", "salah")
+            auth.login("aul", "salah")
 
     def test_username_tidak_ada_ditolak(self):
         with self.assertRaises(AuthError):

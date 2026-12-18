@@ -265,7 +265,7 @@ memeriksa integrasi antar modul.
 2. Buka terminal pada folder proyek.
 3. Jalankan: `python3.12 main.py`
 4. Alternatif di macOS: klik dua kali `jalankan.command`.
-5. Akun demo: admin `admin / admin123`, pelanggan `budi / budi123`.
+5. Akun demo: admin `admin / admin123`; pelanggan `aul / aul123`, `shohib / shohib123`, `ilham / ilham123`, `fadil / fadil123`, dan `raka / raka123`.
 
 > Catatan: Di macOS, hindari `python3` bawaan sistem karena memakai Tk lama
 > yang dapat membuat tampilan kosong pada Mac Apple Silicon.
@@ -297,7 +297,7 @@ Total: 8 + 13 + 9 + 12 + 6 + 6 + 6 = **60 test**, semuanya lulus.
 | No | Skenario | Input | Hasil yang Diharapkan | Status |
 |---|---|---|---|---|
 | 1 | Login admin | admin / admin123 | Masuk dashboard dengan menu admin | Berhasil |
-| 2 | Login pelanggan | budi / budi123 | Masuk dashboard tanpa menu admin | Berhasil |
+| 2 | Login pelanggan | aul / aul123 (akun: aul, shohib, ilham, fadil, raka) | Masuk dashboard tanpa menu admin | Berhasil |
 | 3 | Pelanggan buka halaman admin | Rute kelola promo | Ditolak dan kembali ke dashboard | Berhasil |
 | 4 | Cari film & filter genre | Kata kunci dan genre | Kartu film sesuai filter tampil | Berhasil |
 | 5 | Pilih kursi | Klik kursi hijau | Warna berubah biru dan total bertambah | Berhasil |

@@ -25,7 +25,13 @@ Untuk Windows/Linux: cukup "python main.py" dengan Python 3.10+.
 AKUN DEMO (hasil seed database)
 -------------------------------
     Admin     : admin / admin123
-    Pelanggan : budi  / budi123
+
+    Pelanggan :
+    - Aul    : aul    / aul123
+    - Shohib : shohib / shohib123
+    - Ilham  : ilham  / ilham123
+    - Fadil  : fadil  / fadil123
+    - Raka   : raka   / raka123
 
 FITUR APLIKASI
 --------------

@@ -14,21 +14,21 @@ from errors import BookingError
 class TestRiwayat(DBTestCase):
     def test_riwayat_user_hanya_menampilkan_miliknya(self):
         j = self.jadwal_pertama()
-        p_budi = self.pesan(j["id"], ["A1"])
+        p_aul = self.pesan(j["id"], ["A1"])
         p_admin = self.pesan(j["id"], ["A2"], user_id=self.admin_id())
 
-        milik_budi = riwayat.riwayat_user(self.pelanggan_id())
-        self.assertEqual(len(milik_budi), 1)
-        self.assertEqual(milik_budi[0]["kode_booking"], p_budi["kode_booking"])
-        self.assertEqual(milik_budi[0]["judul"], j["judul"])
-        self.assertEqual(milik_budi[0]["studio"], j["studio"])
-        self.assertEqual(milik_budi[0]["kursi"], "A1")
-        self.assertEqual(milik_budi[0]["status"], "aktif")
+        milik_aul = riwayat.riwayat_user(self.pelanggan_id())
+        self.assertEqual(len(milik_aul), 1)
+        self.assertEqual(milik_aul[0]["kode_booking"], p_aul["kode_booking"])
+        self.assertEqual(milik_aul[0]["judul"], j["judul"])
+        self.assertEqual(milik_aul[0]["studio"], j["studio"])
+        self.assertEqual(milik_aul[0]["kursi"], "A1")
+        self.assertEqual(milik_aul[0]["status"], "aktif")
 
         semua = riwayat.riwayat_semua()
         self.assertEqual(len(semua), 2)
         self.assertEqual({b["kode_booking"] for b in semua},
-                         {p_budi["kode_booking"], p_admin["kode_booking"]})
+                         {p_aul["kode_booking"], p_admin["kode_booking"]})
         self.assertIn("nama_user", semua[0])
 
     def test_cari_kode_booking(self):

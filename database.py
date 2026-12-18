@@ -181,10 +181,14 @@ def _isi_data_contoh(koneksi):
     sekarang = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     hari_ini = date.today()
 
-    # ---- 1. Users: 1 admin + 1 pelanggan demo ----
+    # ---- 1. Users: 1 admin + 5 pelanggan demo (anggota tim) ----
     for nama, username, sandi, role in [
         ("Administrator", "admin", "admin123", "admin"),
-        ("Budi Santoso", "budi", "budi123", "pelanggan"),
+        ("Aul", "aul", "aul123", "pelanggan"),
+        ("Shohib", "shohib", "shohib123", "pelanggan"),
+        ("Ilham", "ilham", "ilham123", "pelanggan"),
+        ("Fadil", "fadil", "fadil123", "pelanggan"),
+        ("Raka", "raka", "raka123", "pelanggan"),
     ]:
         h, s = hash_password(sandi)
         kursor.execute(

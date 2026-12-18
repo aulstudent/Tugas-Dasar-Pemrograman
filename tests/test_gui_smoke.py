@@ -62,7 +62,7 @@ class GUISmokeTest(DBTestCase):
         self.assertIsNone(self.app.user)
 
     def test_guard_pelanggan_ditolak_halaman_admin(self):
-        self._login("budi", "budi123")
+        self._login("aul", "aul123")
         # pastikan_login(admin=True) menolak; dialog peringatan diganti sementara.
         import app as app_mod
         asli = app_mod.messagebox.showwarning
@@ -81,7 +81,7 @@ class GUISmokeTest(DBTestCase):
             self.assertIn(bagian, teks)
 
     def test_pelanggan_semua_halaman(self):
-        self._login("budi", "budi123")
+        self._login("aul", "aul123")
 
         self._render(lambda: self.app.show_dashboard())
         self._render(lambda: self.app.show_dashboard("Avengers", "Action"))
